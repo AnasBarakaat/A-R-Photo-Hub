@@ -3,65 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e2e8a4">
-  <meta name="description" content="Share your favorite photos from our wedding day with us.">
+  <meta name="theme-color" content="#F7F2EC">
+  <meta name="description" content="Share your favorite photos from Anas & Reem's wedding with us.">
   <title>Anas & Reem | Share Your Photos</title>
   <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/mendl-serif-DuskRg.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/miss-fajardose.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
-  <main class="page-shell">
-    <img class="corner-ornament corner-ornament-top" src="monogram.png" alt="" aria-hidden="true">
-    <header class="site-head">
-      <span id="weddingDate" class="eyebrow">12 December 2026</span>
-    </header>
+  <!-- one sparkle star, the same one the invitation uses for its stars and agenda dots -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sparkle" viewBox="-1 -1 2 2"><path d="M0 -1 Q0.13 -0.13 1 0 Q0.13 0.13 0 1 Q-0.13 0.13 -1 0 Q-0.13 -0.13 0 -1Z"/></symbol>
+  </svg>
 
+  <main>
+    <!-- 1 · Hello ---------------------------------------------------------- -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="tiny-ornament" aria-hidden="true">✳ &nbsp; ✳ &nbsp; ✳</p>
-      <p class="eyebrow eyebrow-accent">CAPTURED WITH LOVE</p>
-      <h1 id="hero-title">Every beautiful moment,<br><em>through your eyes.</em></h1>
-      <p class="hero-body">Capture your favorite moments from your perspective for our big day.</p>
-      <div class="hero-rule" aria-hidden="true"><span>♥</span></div>
-      <div class="instruction-row" aria-label="How to share">
-        <div class="instruction"><span class="instruction-icon" aria-hidden="true">01</span><span>Take a photo<br>with your camera</span></div>
-        <span class="instruction-arrow" aria-hidden="true">→</span>
-        <div class="instruction"><span class="instruction-icon" aria-hidden="true">02</span><span>Upload your<br>favorites</span></div>
-        <span class="instruction-arrow" aria-hidden="true">→</span>
-        <div class="instruction"><span class="instruction-icon" aria-hidden="true">03</span><span>They arrive<br>in our album</span></div>
+      <p class="label hero-date" id="weddingDate">12 December 2026</p>
+      <img class="hero-mono" src="monogram.png" width="1100" height="946" alt="Anas &amp; Reem’s wedding">
+
+      <div class="hero-grid">
+        <figure class="ikebana">
+          <img src="img/ikebana.webp" width="760" height="1190" alt="A painted ikebana arrangement: two white anthuriums rising from a cut watermelon">
+        </figure>
+
+        <div class="hero-copy">
+          <p class="label">Captured with love</p>
+          <h1 id="hero-title"><span class="h1-serif">Every beautiful moment,</span> <span class="h1-script">through your eyes.</span></h1>
+          <p class="hero-body">Capture your favorite moments from your perspective for our big day.</p>
+
+          <ol class="steps" aria-label="How to share">
+            <li><svg class="star" aria-hidden="true"><use href="#sparkle"/></svg><span class="step-n">01</span><span>Take a photo<br>with your camera</span></li>
+            <li><svg class="star" aria-hidden="true"><use href="#sparkle"/></svg><span class="step-n">02</span><span>Upload your<br>favorites</span></li>
+            <li><svg class="star" aria-hidden="true"><use href="#sparkle"/></svg><span class="step-n">03</span><span>They arrive<br>in our album</span></li>
+          </ol>
+
+          <a class="btn" href="#share">Share your photos</a>
+        </div>
       </div>
     </section>
 
-    <section class="upload-section" aria-labelledby="upload-title">
+    <!-- 2 · The uploader (served by Google Apps Script inside the frame) ---- -->
+    <section class="upload" id="share" aria-labelledby="upload-title">
       <div class="upload-heading">
-        <span class="eyebrow eyebrow-accent">THE MEMORY COLLECTION</span>
+        <p class="label">The memory collection</p>
         <h2 id="upload-title">Share your photos</h2>
-        <p>No account, no app. Just a few taps.</p>
+        <p class="upload-lede">No account, no app. Just a few taps.</p>
       </div>
+
       <div class="upload-container">
         <div id="notConfigured" class="setup-note" hidden>
           <strong>One more setup step</strong>
           <p>Add your deployed Google Apps Script URL to <code>config.js</code>, then refresh this page.</p>
         </div>
-        <iframe
-          id="uploadFrame"
-          title="Wedding photo uploader"
-          loading="eager"
-          allow="camera"
-          referrerpolicy="no-referrer"
-          ></iframe>
+        <div class="upload-card" id="uploadCard">
+          <iframe
+            id="uploadFrame"
+            title="Wedding photo uploader"
+            loading="eager"
+            allow="camera"
+            referrerpolicy="no-referrer"
+            ></iframe>
+        </div>
+        <p class="iframe-hint" id="iframeHint" hidden>Uploader not showing? <a id="directUpload" href="#" target="_blank" rel="noopener">Open it on its own page</a></p>
       </div>
     </section>
 
-    <footer class="footer">
-      <p class="footer-heart" aria-hidden="true">♥</p>
-      <p class="footer-heading">Thank you for being part of our story.</p>
-      <p class="footer-caption">Each photo is a memory we'll cherish.</p>
-      <!-- <p class="privacy-copy">Photos are uploaded privately to our Google Drive. Other guests cannot browse your uploads.</p> -->
-      <p class="footer-mark" id="footerMark">A & R Photo Hub · 2026</p>
+    <!-- 3 · Thank you ------------------------------------------------------ -->
+    <footer class="foot">
+      <img class="foot-mono" src="img/monogram-ivory.png" width="600" height="516" alt="">
+      <p class="foot-heading">Thank you for being part of our story.</p>
+      <p class="foot-caption">Each photo is a memory we’ll cherish.</p>
+      <p class="foot-mark" id="footerMark">Anas &amp; Reem · 2026</p>
     </footer>
-    <div class="corner-ornament corner-ornament-bottom" aria-hidden="true">✳</div>
   </main>
 </body>
 </html>
